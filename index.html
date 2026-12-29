@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עפולה — בירת העמק והשניצל</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --primary: #2d6a4f;
+      --accent: #e09f3e;
+      --text: #1f2933;
+      --muted: #52606d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #1b4332);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1.25rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+      opacity: 0.92;
+    }
+
+    .nav-link {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #1f2933;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--primary);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .interactive-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--accent);
+    }
+
+    .interactive-box h2 {
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    button {
+      margin-top: 0.75rem;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #1b4332;
+    }
+
+    #fun-fact {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 1.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ברוכים הבאים לעפולה 🌻</h1>
+    <p>בירת העמק הרשמית, המקום שבו החמניות פונות לשמש וכולם שואלים "מה נסגר עם החום הזה ביולי?"</p>
+    <a class="nav-link" href="#highlights">גלו את האטרקציות</a>
+  </header>
+
+  <main>
+    <section id="highlights" class="grid">
+      <article class="card">
+        <h2>🌽 עמק יזרעאל בגובה העיניים</h2>
+        <p>אומרים שכשנוסעים לעפולה, הנוף פתאום נהיה ירוק ורגוע — אלא אם כן הגעתם בדיוק בשיא אוגוסט, ואז הנוף בעיקר מנצנץ מהמזגן.</p>
+      </article>
+
+      <article class="card">
+        <h2>🥖 מבחן הפלאפל והבגט</h2>
+        <p>בעפולה לא מודדים מרחק בקילומטרים, אלא לפי כמה זמן לוקח להגיע מהשדרה לדוכן הפלאפל החם הקרוב ביותר.</p>
+      </article>
+
+      <article class="card">
+        <h2>🚂 רכבת העמק</h2>
+        <p>הגרסה המיתולוגית לקחה שעות, והגרסה החדשה סוף סוף מוכיחה שאפשר להגיע לחיפה בלי להביא סנדוויצ'ים ליומיים.</p>
+      </article>
+    </section>
+
+    <section class="interactive-box">
+      <h2>מחולל ה"אמת העפולאית" היומית</h2>
+      <p>לחצו על הכפתור כדי לקבל עובדה/בדיחה מקומית אקראית:</p>
+      <button id="fact-btn" type="button">תן לי עובדה על עפולה</button>
+      <div id="fun-fact" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    נבנה כאתר סטטי מקורי עבור תרגיל AWS EC2 &amp; GitHub — גרסה 1
+  </footer>
+
+  <script>
+    const facts = [
+      "בעפולה יש שני סוגי עונות: קיץ, וקצת פחות קיץ.",
+      "גרעינים שחורים הם המטבע הלא-רשמי של ערבי שישי בגינה.",
+      "אם אתם שואלים מקומי איך מגיעים למקום, התשובה תמיד תתחיל ב'תמשיך ישר עד הכיכר'.",
+      "הפארק העירוני הוא המקום היחיד שבו כולם הולכים מהר רק כדי להראות שהם בכושר."
+    ];
+
+    let lastIndex = -1;
+    const btn = document.getElementById("fact-btn");
+    const output = document.getElementById("fun-fact");
+
+    btn.addEventListener("click", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * facts.length);
+      } while (idx === lastIndex && facts.length > 1);
+      lastIndex = idx;
+      output.textContent = facts[idx];
+    });
+  </script>
+
+</body>
+</html>
